@@ -88,6 +88,7 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
 Use StoneNeedle to capture workload I/O profiling data in the following steps. Administrator priority is needed.
 
 **Step 1** Start capturing data on device “nvme0n1” by command:
+
         `echo "start nvme0n1" > /proc/stoneneedle/controller`
        
         Note: 
@@ -95,11 +96,13 @@ Use StoneNeedle to capture workload I/O profiling data in the following steps. A
             - To start capturing data on multiple NVMe SSDs, user can repeat the command on each device
 
 **Step 2** Get the IO metrics’ data by the following command:
+
         `cat /proc/stoneneedle/nvme0n1`
 
         Note: User can use this command to get workload I/O profiling information by StoneNeedle for the following parsing. All the numeric fields store cumulative values, so they may **overflow** and wrap.  On a very busy or long-lived system, 32-bit (2^32 -1: 4294967295) or 64-bit (2^64 - 1:18446744073709551615)) type of variable may not be big enough and the value may overflow. Applications should be prepared to deal with that.
 
 **Step 3** Stop capturing data on device “nvme0n1” by command:
+
         `echo "stop nvme0n1" > /proc/stoneneedle/controller`
 
         Note: This command stops StoneNeedle from counting. The proc file metrics’ value are kept until StoneNeedle reset or kernel module reloads
