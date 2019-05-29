@@ -68,18 +68,18 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
         2) If you want to use IOPATTERN module, select block device as *, choose NVM Express block device as M, and IOPATTERN module as * in sequence.
         3) Choose Save and OK to exit.
 
-**Step 4**Compile kernel by running the following command:
+**Step 4** Compile kernel by running the following command:
 
         `cd /usr/src/kernels/linux-3.13.0-kernel`
         `make -j8`
 
-**Step 5**Install and reboot machine on newly built kernel images by running the following commands:
+**Step 5** Install and reboot machine on newly built kernel images by running the following commands:
 
         `make modules_install`
         `make install`
         `reboot`
 
-**Step 6**Check whether you can see the `/proc/stoneneedle/controller` file after reboot
+**Step 6** Check whether you can see the `/proc/stoneneedle/controller` file after reboot
 
 
 
