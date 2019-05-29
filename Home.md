@@ -104,4 +104,19 @@ Use StoneNeedle to capture workload I/O profiling data in the following steps. A
 
         Note: This command stops StoneNeedle from counting. The proc file metrics’ value are kept until StoneNeedle reset or kernel module reloads
 
+# 5 FAQ
+### Q1: Can StoneNeedle run on Ubuntu and CentOS OS?
+A: Yes, it can run on both Ubuntu and CentOS. Ubuntu 14.04 LTS and CentOS 6/7 have passed the test.
+
+### Q2: When will the proc files be created?
+A: When nvme.ko loads, the StoneNeedle module will create proc file for each NVMe device at the same time. For example, if a server connects three NVMe SSDs, the structure of the StoneNeedle proc directory will be like:
+
+    `/proc/stoneneedle/`
+              `├── controller`
+              `└── nvme0n1`
+              `└── nvme1n1`
+              `└── nvme2n1`
+
+### Q3: What side effect will StoneNeedle bring to the system?
+A: StoneNeedle only take quite small CPU and memory resource, and has very little side effect.
 
