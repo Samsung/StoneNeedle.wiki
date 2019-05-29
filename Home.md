@@ -44,7 +44,7 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
 
 ***
 
-# 3 How to Install
+# 3. How to Install
 
 
 **Step 1** Make sure the depend libraries are installed, such as gcc, ncurses-devel.
@@ -83,7 +83,7 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
 
 
 
-# 4 How to Use
+# 4. How to Use
 
 Use StoneNeedle to capture workload I/O profiling data in the following steps. Administrator priority is needed.
 
@@ -104,7 +104,7 @@ Use StoneNeedle to capture workload I/O profiling data in the following steps. A
 
         Note: This command stops StoneNeedle from counting. The proc file metrics’ value are kept until StoneNeedle reset or kernel module reloads
 
-# 5 FAQ
+# 5. FAQ
 ### Q1: Can StoneNeedle run on Ubuntu and CentOS OS?
 A: Yes, it can run on both Ubuntu and CentOS. Ubuntu 14.04 LTS and CentOS 6/7 have passed the test.
 
