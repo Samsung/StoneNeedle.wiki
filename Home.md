@@ -4,7 +4,9 @@ Welcome to the StoneNeedle wiki!
 
 StoneNeedle contains NVMe driver patch and proc file system patch, and both are running in kernel space.
 The NVMe device driver patch code is a bunch of C code within NVMe driver. Its responsibility is to monitor I/O requests and calculate required profiling metrics value.
-The Linux proc file system patch exposes the StoneNeedle controlling trigger and the metrics data from kernel space to user space. User can start/stop workload data capturing, and access the I/O profiling data via this proc file system interface. Figure 1-1 shows the architecture of StoneNeedle.
+The Linux proc file system patch exposes the StoneNeedle controlling trigger and the metrics data from kernel space to user space. User can start/stop workload data capturing, and access the I/O profiling data via this proc file system interface.
+
+LBA Chunk: a sequenctial LBA range. It is the statistic data capture unit, besides the whole disk profiling metrics like IOPS and throughput.
 
 # 2. IO Metrics Description
 
@@ -28,12 +30,12 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
         * WRITE_STRIDE_SECTORS
         * READ_STRIDE_SECTORS
 
-    * Re-arrive time interval accumulation
+    * Re-arrive time interval accumulation in each LBA Chunk
         * WRITE_IO_ARRIVAL_INTERVAL
         * READ_IO_ARRIVAL_INTERVAL
         * WRITE_IO_ARRIVAL_INTERVAL_BUCKET0 ~ WRITE_IO_ARRIVAL_INTERVAL_BUCKET24
 
-    * Statistics of I/O skewness heatmap
+    * Statistics of I/O skewness heatmap in each LBA Chunk
         * 0KB_ WRITE_SKEWNESS ~ 124KB_WRITE_SKEWNESS: buckets:[0,4KB),[4KB,8KB),[8KB,12KB)….[124KB,128KB)
         * 128KB_WRITE_SKEWNESS
         * 256KB_WRITE_SKEWNESS
