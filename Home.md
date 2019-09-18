@@ -69,7 +69,7 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
 
         Note: Check in advance that all the files are in “unix” format.
 
-        2) If you want to use IOPATTERN module, select block device as *, choose NVM Express block device as M, and IOPATTERN module as * in sequence.
+        2) If you want to use STONENEEDLE module, select block device as *, choose NVM Express block device as M, and STONENEEDLE module as * in sequence.
         3) Choose Save and OK to exit.
 
 **Step 4** Compile kernel by running the following command:
