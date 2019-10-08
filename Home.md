@@ -28,22 +28,22 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
         * WRITE_RANDOM_IO_COUNT
         * READ_RANDOM_IO_COUNT
 
-    * Spatial (LBA) jump, LBA jumps for adjacent requests. The bigger the value, the more random the request
+    * Spatial (LBA) jump, LBA jumps for adjacent requests. The bigger the value, the more random the requests.
         * WRITE_STRIDE_SECTORS
         * READ_STRIDE_SECTORS
 
     * Re-arrive time interval accumulation in each LBA Chunk
         * WRITE_IO_ARRIVAL_INTERVAL
         * READ_IO_ARRIVAL_INTERVAL
-        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET0 ~ WRITE_IO_ARRIVAL_INTERVAL_BUCKET24
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET0 ~ WRITE_IO_ARRIVAL_INTERVAL_BUCKET24: buckets:[0,1us),[1us,2us),[2us,4us)…[2^23us, 2^24us)
 
     * Statistics of I/O skewness heatmap in each LBA Chunk
         * 0KB_ WRITE_SKEWNESS ~ 124KB_WRITE_SKEWNESS: buckets:[0,4KB),[4KB,8KB),[8KB,12KB)….[124KB,128KB)
-        * 128KB_WRITE_SKEWNESS
-        * 256KB_WRITE_SKEWNESS
+        * 128KB_WRITE_SKEWNESS: bucktes: [128KB,256KB)
+        * 256KB_WRITE_SKEWNESS: bucktes: >=256KB
         * 0KB_ READ_SKEWNESS ~ 124KB_READ_SKEWNESS: buckets:[0,4KB),[4KB,8KB),[8KB,12KB)….[124KB,128KB)
-        * 128KB_READ_SKEWNESS
-        * 256KB_READ_SKEWNESS
+        * 128KB_READ_SKEWNESS: bucktes: [128KB,256KB)
+        * 256KB_READ_SKEWNESS: bucktes: >=256KB
 
 
 ***
