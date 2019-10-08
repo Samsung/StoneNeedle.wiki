@@ -28,7 +28,7 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
         * WRITE_RANDOM_IO_COUNT
         * READ_RANDOM_IO_COUNT
 
-    * Spatial (LBA) jump
+    * Spatial (LBA) jump, LBA jumps for adjacent requests. The bigger the value, the more random the request
         * WRITE_STRIDE_SECTORS
         * READ_STRIDE_SECTORS
 
