@@ -36,7 +36,19 @@ StoneNeedle captures the storage workload profiling data at device level. The I/
     * Re-arrive time interval accumulation in each LBA Chunk
         * WRITE_IO_ARRIVAL_INTERVAL
         * READ_IO_ARRIVAL_INTERVAL
-        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET0 ~ WRITE_IO_ARRIVAL_INTERVAL_BUCKET24: buckets:[0,1us),[1us,2us),[2us,4us)…[2^23us, 2^24us)
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET0: buckets: =0
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET1: buckets: (0, 1us]
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET2: buckets: (1us, 2us]
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET3: buckets: (2us, 4us]
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET4: buckets: (4us, 8us]
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET5: buckets: (2^3us, 2^4us]
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET6: buckets: (2^4us, 2^5us]
+        ...
+        ...
+        ...
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET22: buckets:(2^20us, 2^21us]
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET23: buckets:(2^21us, 2^22us]
+        * WRITE_IO_ARRIVAL_INTERVAL_BUCKET24: buckets: （2^22us， +∞）
 
     * Statistics of I/O skewness heatmap in each LBA Chunk
         * 0KB_ WRITE_SKEWNESS ~ 124KB_WRITE_SKEWNESS: buckets:[0,4KB),[4KB,8KB),[8KB,12KB)….[124KB,128KB)
